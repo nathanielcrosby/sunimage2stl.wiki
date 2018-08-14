@@ -22,7 +22,7 @@ This function takes in a date and creates a three bumpy arrays that are x, y, an
 
 date : str, 'YYYY/MM/DD', date of the image
 		
-- r : float, radius of the sun in px, determines size of hemisphere for 1024x1024 r~460, for 2048x2048 r~925, no need to scale based on interval value		
+- r : float, radius of the sun in px, determines size of hemisphere for 1024x1024 r around 460, for 2048x2048 r around 925, no need to scale based on interval value		
 		
 - base_len : float, determines the length of the stl file base in mm
 		

@@ -1,4 +1,4 @@
-# Partial Sun
+# Partial Sun a.k.a imagePlot
 
 Partial Sun does not work the same way as Full Sun. Whereas Full Sun pulls directly from the XRT archives, Partial Sun does not. This is because SDO AIA data was desired and because the images needed to be cropped before they are inputted into the program. This is so that they can focus on the proper features. The images inputted should be in .png format. With the Partial Sun, you can create a .stl file and plot the image 2 Dimensionally (essentially just displays the image). It is a good idea to choose images that are intensity data (typically .jp2) and then crop and convert to .png.
 

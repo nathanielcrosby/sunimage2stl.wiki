@@ -16,7 +16,7 @@ index refers to the number order of the image (start with 0). If a specific imag
 
 ### image_to_xyz_mesh
 
-This function takes in a date and creates a three bumpy arrays that are x, y, and z. They can be used for plotting, movies or creating a .stl file.
+This function takes in a date and creates a three bumpy arrays that are x, y, and z. They can be used for plotting, movies or creating a .stl file. This returns the original image numpy array, the .jp2 header, and the x, y, z numpy arrays
 
 #### Parameters
 
@@ -70,7 +70,7 @@ This function returns a normalized 0-1 numpy array of the XRT .jp2 image from th
 
 ### stl_mesh_maker
 
-This function creates the .stl file of the specified name and returns nothing
+This function creates the hemispherical .stl file of the specified name and returns nothing
 
 #### Parameters
 
@@ -83,3 +83,19 @@ This function creates the .stl file of the specified name and returns nothing
 - interval: int, the rate at which values are parsed from the x, y, z, arrays in the creation of the stl file, lower -> higher resolution
 		
 - fname: str, name of the .stl file created
+
+### stl_flat_maker
+
+This function creates the flat, purely intensity based .stl file and returns nothing.
+
+#### Parameters
+
+- data : a numpy array that represents some sort of image to be made into a stl file. This is where the image should be inputted
+	
+- scale : float, the percent ratio of the actual height vs the original height. A scale of 150 turns a height into 1.5 times more when compared to width than originally. 100 is a normal amount and will match all inputted height, width and depth inputs
+	 
+- width : float, max width of the file in mm
+	 
+- depth : float, max depth of the file in mm
+	 
+- height : float, max height of the in mm

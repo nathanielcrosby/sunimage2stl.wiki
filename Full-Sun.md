@@ -11,3 +11,4 @@ date is the date of the image 'YYYY/MM/DD'
 local is a boolean that indicates whether or not the user is located at the CFA and whether or not they have access to the /archive/hinode/xrt/level2/synoptics folder on their computer. This is a local XRT data archive. If this is true then it is used. Otherwise the online archive is used.
 
 index refers to the number order of the image (start with 0). If a specific image for a date is desired for a particular reason (ex. less obstruction, better exposure, etc.) then it can be specified.
+

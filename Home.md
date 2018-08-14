@@ -1,4 +1,4 @@
-#Welcome to the sunimage2stl wiki!
+# Welcome to the sunimage2stl wiki!
 
 The wiki is broken up into two parts:
 1. The Full Sun HINODE XRT prints

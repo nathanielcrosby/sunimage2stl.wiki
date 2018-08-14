@@ -1,4 +1,4 @@
-# Full Sun
+# Full Sun a.k.a threeDplot
 
 The full sun aspects of this package are currently only supporting HINODE XRT data. The steps to create a (x, y, z) Full Sun plot all start with a date. This date is then used to find the image closest to the given date.
 
@@ -12,3 +12,47 @@ local is a boolean that indicates whether or not the user is located at the CFA 
 
 index refers to the number order of the image (start with 0). If a specific image for a date is desired for a particular reason (ex. less obstruction, better exposure, etc.) then it can be specified.
 
+## Functions
+
+### image_to_xyz_mesh
+
+This function takes in a date and creates a three bumpy arrays that are x, y, and z. They can be used for plotting, movies or creating a .stl file.
+
+#### Parameters
+
+date : str, 'YYYY/MM/DD', date of the image
+		
+		- r : float, radius of the sun in px, determines size of hemisphere for 1024x1024 r~460, for 2048x2048 r~925, no need to scale based on interval value		
+		
+		- base_len : float, determines the length of the stl file base in mm
+		
+		- offset_x : int, can be used to offset center of hemisphere to match a not centered sun
+		
+		- offset_y : int, same as x, except in y dimension
+		
+		- scale_factor_percent : float, the percent of the solar radius that the prominences can stick out
+		
+		- minimum_intensity_threshold : float (0-1), the percent intensity that the point has to surpass in order to show up as a prominence and not be set to zero
+		
+		- buffer_zone : int, the amount in pixels that within the hemisphere around the outer edge that is set to intensity/1.1 to scale down and act as a buffer to prevent a potentially misshapen or warped hemisphere. Generally it is not needed and causes a strange line 
+		
+		- buffer_val : float, the amount that the values of the points in the buffer are divided by
+		
+		- buffer : boolean, determines whether or not the buffer_zone will exist
+		
+		- exp : float, the exponent that all of the intensities are taken to the power of 
+		for exponential scaling
+		
+		- scale_bool : boolean, if true, the scaling is exponential (based on exp), if false, the scaling is logarithmic, scaling is used to eliminate minor regions and highlight the significant ones
+		
+		- earth : bool, draw earth to scale in the corner, small circle that is raised up
+
+		- border_width : int, width of border around the earth to scale, the small edge around the earth to scale
+		
+		- interval : float, interval at which points are taken from the image. Can be used to scale down resolution of the plot. This means it is created faster and manipulated easier.
+		
+		- local : boolean, if you're in the CFA system and/or have access to /archive/hinode/xrt/level2/synoptics folder. If true then it will use the faster more complete local archive. if not, then it will use the online archive
+		
+		- index : int, index of the .jp2 image if a specific image is desired, otherwise the first is taken. This is useful if one particular image is desired (ex. better exposure, fewer obstructions, etc.). 
+		
+		- flat_base : boolean, whether or not the base should have prominences or just be flat. This is useful because sometimes the bright features along the edge will cause the base to be too high and therefore make the .stl open and unprintable

@@ -6,7 +6,7 @@ XRT DATA: http://solar.physics.montana.edu/HINODE/XRT/SCIA/synop_official/
 
 SDO AIA DATA: https://sdo.gsfc.nasa.gov/assets/img/browse/
 
-## stl_file_maker
+## imagePlot.stl_file_maker
 
 This command will input the image that you have chosen and will turn it into a .stl file.
 
@@ -22,7 +22,7 @@ This command will input the image that you have chosen and will turn it into a .
 
 - gaussian : int, the number of times the data is sent through the gaussian smoothing curve in order to limit jaggedness in the print.
 
-## TwoDPlot
+## imagePlot.TwoDPlot
 
 This command will input the image that you want and plot it in matplotlib with the heat colormap.
 

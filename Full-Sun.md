@@ -20,7 +20,7 @@ This function takes in a date and creates a three bumpy arrays that are x, y, an
 
 #### Parameters
 
-date : str, 'YYYY/MM/DD', date of the image
+- date : str, 'YYYY/MM/DD', date of the image
 		
 - r : float, radius of the sun in px, determines size of hemisphere for 1024x1024 r around 460, for 2048x2048 r around 925, no need to scale based on interval value		
 		
@@ -55,3 +55,31 @@ date : str, 'YYYY/MM/DD', date of the image
 - index : int, index of the .jp2 image if a specific image is desired, otherwise the first is taken. This is useful if one particular image is desired (ex. better exposure, fewer obstructions, etc.). 
 		
 - flat_base : boolean, whether or not the base should have prominences or just be flat. This is useful because sometimes the bright features along the edge will cause the base to be too high and therefore make the .stl open and unprintable
+
+### retrieve_image
+
+This function returns a normalized 0-1 numpy array of the XRT .jp2 image from the date specified. This can be used for 2D plotting.
+
+#### Parameters
+
+- date : str, 'YYYY/MM/DD', date of the image
+
+- local : boolean, if you're in the CFA system and/or have access to /archive/hinode/xrt/level2/synoptics folder. If true then it will use the faster more complete local archive. if not, then it will use the online archive
+
+- index : int, index of the .jp2 image if a specific image is desired, otherwise the first is taken. This is useful if one particular image is desired (ex. better exposure, fewer obstructions, etc.). 
+
+### stl_mesh_maker
+
+This function creates the .stl file of the specified name and returns nothing
+
+#### Parameters
+
+- x : x points array created by image_to_xyz_mesh
+	
+- y : y points array created by image_to_xyz_mesh
+	
+- z : z points array created by image_to_xyz_mesh
+	
+- interval: int, the rate at which values are parsed from the x, y, z, arrays in the creation of the stl file, lower -> higher resolution
+		
+- fname: str, name of the .stl file created

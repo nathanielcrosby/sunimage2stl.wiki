@@ -12,6 +12,8 @@ local is a boolean that indicates whether or not the user is located at the CFA 
 
 index refers to the number order of the image (start with 0). If a specific image for a date is desired for a particular reason (ex. less obstruction, better exposure, etc.) then it can be specified.
 
+On rare occasions, the local index is not consistent and sunpy will throw an error saying the filetype is not supported. When this happens, change the inputted index value.
+
 Online XRT DATA: http://solar.physics.montana.edu/HINODE/XRT/SCIA/synop_official/
 
 ## Functions

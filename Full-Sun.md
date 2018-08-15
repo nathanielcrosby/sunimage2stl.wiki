@@ -99,3 +99,59 @@ This function creates the flat, purely intensity based .stl file and returns not
 - depth : float, max depth of the file in mm
 	 
 - height : float, max height of the in mm
+
+### TwoDPlot
+
+This function simply takes the image and displays it using matplotlib. The heat colormap is overlaid.
+
+#### Parameters
+
+- image : numpy array, this is the area of normalized data that represents the image. It is returned by both the retrieve_image and image_to_xyz_mesh functions.
+
+- figx : float, inches of the x dimension of the matplotlib plot that appears
+
+- figy : float, inches of the y dimension of the matplotlib plot that appears
+
+- save : boolean, whether or not the save the created plot as a .png file using the matplotlib save function.
+
+- file : str, the name of the .png file that is potentially saved
+
+### TwoDin3DPlot
+
+This takes the 2D image and diplays it in a 3D plane. It does not in any way alter the image from the TwoDPlot like the ThreeDPlot does. The image simply appears at an angle.
+
+#### Parameters 
+
+- image : numpy array, this is the area of normalized data that represents the image. It is returned by both the retrieve_image and image_to_xyz_mesh functions. The heat colormap is overlaid
+
+- figx : float, inches of the x dimension of the matplotlib plot that appears
+
+- figy : float, inches of the y dimension of the matplotlib plot that appears
+
+- save : boolean, whether or not the save the created plot as a .png file using the matplotlib save function.
+
+- file : str, the name of the .png file that is potentially saved
+
+### ThreeDPlot
+
+This function takes in the xyz mesh data and plots it in a 3D matplotlib plot. It is essentially the same as the .stl that could be created from the data. except that it is not a closed off figure. The heat colormap is overlaid.
+
+#### Parameters
+
+- x : x points array created by image_to_xyz_mesh, used to make the shape
+	
+- y : y points array created by image_to_xyz_mesh, used to make the shape
+	
+- z : z points array created by image_to_xyz_mesh, used to make the shape
+
+- image : numpy array, this is the area of normalized data that represents the image. It is returned by both the retrieve_image and image_to_xyz_mesh functions. This is used to give the shape color using the colormap based on the intensity data
+
+stride : the interval at which points in the array are taken and plotted. A stride of 10 means every 10th point from the arrays is plotted. This is used to decrease the time it takes to plot and increase the maneuverability of the plot.
+	
+- figx : float, inches of the x dimension of the matplotlib plot that appears
+
+- figy : float, inches of the y dimension of the matplotlib plot that appears
+	
+- save : boolean, whether or not the save the created matplotlib plot as a .png file
+	
+- file : str, the name of the .png file that is potentially saved

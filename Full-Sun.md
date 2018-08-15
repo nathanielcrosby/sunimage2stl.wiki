@@ -12,6 +12,8 @@ local is a boolean that indicates whether or not the user is located at the CFA 
 
 index refers to the number order of the image (start with 0). If a specific image for a date is desired for a particular reason (ex. less obstruction, better exposure, etc.) then it can be specified.
 
+Online XRT DATA: http://solar.physics.montana.edu/HINODE/XRT/SCIA/synop_official/
+
 ## Functions
 
 ### image_to_xyz_mesh
@@ -146,7 +148,7 @@ This function takes in the xyz mesh data and plots it in a 3D matplotlib plot. I
 
 - image : numpy array, this is the area of normalized data that represents the image. It is returned by both the retrieve_image and image_to_xyz_mesh functions. This is used to give the shape color using the colormap based on the intensity data
 
-stride : the interval at which points in the array are taken and plotted. A stride of 10 means every 10th point from the arrays is plotted. This is used to decrease the time it takes to plot and increase the maneuverability of the plot.
+- stride : the interval at which points in the array are taken and plotted. A stride of 10 means every 10th point from the arrays is plotted. This is used to decrease the time it takes to plot and increase the maneuverability of the plot.
 	
 - figx : float, inches of the x dimension of the matplotlib plot that appears
 
@@ -155,3 +157,35 @@ stride : the interval at which points in the array are taken and plotted. A stri
 - save : boolean, whether or not the save the created matplotlib plot as a .png file
 	
 - file : str, the name of the .png file that is potentially saved
+
+### make_movie
+
+This function creates a .gif file by taking still matplotlib images of the model at set points rotating around in different directions at a set interval
+
+#### Parameters
+
+- x : x points array created by image_to_xyz_mesh, used to make the shape
+	
+- y : y points array created by image_to_xyz_mesh, used to make the shape
+	
+- z : z points array created by image_to_xyz_mesh, used to make the shape
+
+- image : numpy array, this is the area of normalized data that represents the image. It is returned by both the retrieve_image and image_to_xyz_mesh functions. This is used to give the shape color using the colormap based on the intensity data
+
+- file : file : str, the file name of the movie created
+
+- fps : int, frames per second of the movie
+
+The start angle and end angle cause rotation along the outside essentially rotating left and right
+
+- st_ang : float, initial viewing angle (azim)
+	
+- en_ang : float end viewing angle (azim)
+	
+The start elev and end elev angles cause rotation along the elevation angle, essentially rotating forward or backward
+
+- st_elev_ang : initial elevation angle, straight down is 90, directly at the side is 0
+	
+- en_elev_ang : end elevation angle
+
+- time : duration of the film in seconds, combined with the fps, determines the number of photos taken

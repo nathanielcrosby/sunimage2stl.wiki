@@ -74,6 +74,8 @@ This function returns a normalized 0-1 numpy array of the XRT .jp2 image from th
 
 This function creates the hemispherical .stl file of the specified name and returns nothing
 
+
+
 #### Parameters
 
 - x : x points array created by image_to_xyz_mesh

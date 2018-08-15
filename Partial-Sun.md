@@ -33,3 +33,23 @@ This command will input the image that you want and plot it in matplotlib with t
 - file : str, is the name of the .png file to be converted to .stl
 
 - save : bool, whether or not to save the plot as '2d.png'
+
+## Examples  
+  
+  These require a .png file as the "file" input. 
+  - An image should be chosen 
+  - Cropped to the proper size
+  - Exported as a .png
+  - file is then set to the image name
+  
+  2D Partial Sun .stl File:
+  ```
+  file = '2012_04_16__17_38_56_12__SDO_AIA_AIA_304' #.png
+  sunimage2stl.ImagePlot.stl_file_maker(file, interval=2, threshold=0.35, fname='test.stl', gaussian=1)
+  ```
+  
+  2D Partial Sun Plot:
+  ```
+  file = '2012_04_16__17_38_56_12__SDO_AIA_AIA_304' #.png
+  sunimage2stl.ImagePlot.TwoDPlot(file, save=False)
+  ```
